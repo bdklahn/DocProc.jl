@@ -9,11 +9,13 @@ Docling = "6c0ab7c7-4bb1-4966-bd05-9245c328e324"
 OarOCR = "8fc1ffd1-8962-4613-b5a6-0324e6c4b5d2"
 
 [sources]
-Docling = {path = "/Users/bdk/code/Docling/"}
-OarOCR = {path = "/Users/bdk/code/OarOCR/"}
+Docling = {rev = "main", url = "https://github.com/bdklahn/Docling.jl.git"}
+OarOCR = {rev = "main", url = "https://github.com/bdklahn/OarOCR.jl.git"}
 
 [compat]
 Base64 = "1.11.0"
+Docling = "1.0.0"
+OarOCR = "1.0.0"
 julia = "1.13"
 
 [extras]
