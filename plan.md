@@ -153,6 +153,7 @@ Fix backend gaps at the source rather than working around them in `DocProc`:
 - [x] **Docs & comments**: Update stale `:parse_doc` docstring in `backends.jl`, document `ocr_embedded_images` / `min_image_bytes` / `min_image_dim` / `ocr_batch_size` in `process_file` and `process_directory` docstrings (`runner.jl`), and add an ordering comment in `classify_extension` (`router.jl`) noting why `OarOCR.INPUT_EXTENSIONS` must precede `Docling.SUPPORTED_EXTENSIONS`.
 - [x] **Optional (`runner.jl`)**: Skip broken symlinks in `_collect_jobs` (`isfile(p) || continue`) instead of letting them fail at `read(p)`.
 - [x] **Optional (`OarOCR.jl`)**: Omit `(exit 0)` in `Base.showerror(::IO, ::OarOCRError)` when `exitcode == 0` (signal-killed or output-mapping errors).
+- [x] **Test environment migration (`test/Project.toml` + `[workspace]`)**: Move `[extras]`/`[targets]` (`Aqua`, `JET`, `Test`, `TestItemRunner`, `TestItems`) out of `Project.toml` into `test/Project.toml` alongside `DocProc` (`[sources] DocProc = { path = ".." }`) and `Logging` (`56ddb016-857b-54e1-b83d-db4d58db5568`), add `[workspace] projects = ["test"]` to root `Project.toml`, drop `check_extras = false` in `test/qa_tests.jl`, and verify with `Pkg.test()` / `julia --project=test`.
 - [ ] **Pre-release reminder**: Replace local `[sources]` in `Project.toml` with registry/GitHub deps + `[compat]` entries, and remove `ignore = [:Docling, :OarOCR]` in `test/qa_tests.jl`.
 
 ## 5. Design Decisions

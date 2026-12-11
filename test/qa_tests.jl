@@ -1,7 +1,7 @@
 @testitem "Code quality (Aqua.jl)" begin
     using Aqua, DocProc
     # Docling/OarOCR are local path sources without registry compat entries.
-    Aqua.test_all(DocProc; deps_compat = (ignore = [:Docling, :OarOCR], check_extras = false))
+    Aqua.test_all(DocProc; deps_compat = (ignore = [:Docling, :OarOCR],))
 end
 
 @testitem "Code linting (JET.jl)" begin
