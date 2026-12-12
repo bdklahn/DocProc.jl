@@ -114,9 +114,6 @@ end
 @testitem "prewarm!" begin
     using DocProc, Test
     @test prewarm!(; docling = false, ocr = false) == (docling = nothing, ocr = nothing)
-    res = prewarm!(; docling = true, ocr = false)
-    @test res.docling isa String && isfile(res.docling)
-    @test res.ocr === nothing
 end
 
 @testitem "OCR output cleanup" begin
@@ -170,6 +167,9 @@ end
 # Real backends. Docling needs only its artifact; OCR downloads models, so it has its own switch.
 @testitem "Docling smoke (DOCPROC_SMOKE=1)" skip = get(ENV, "DOCPROC_SMOKE", "") != "1" begin
     using DocProc, Test
+    res = prewarm!(; docling = true, ocr = false)
+    @test res.docling isa String && isfile(res.docling)
+    @test res.ocr === nothing
     mktempdir() do dir
         html = joinpath(dir, "a.html")
         write(html, "<html><body><h1>Title</h1><p>Hello <b>world</b></p></body></html>")
