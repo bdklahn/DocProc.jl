@@ -14,3 +14,6 @@ TestItems = "1c621080-faea-4a02-84b6-bbd5e436b8fe"
 DocProc = {path = ".."}
 Docling = {rev = "main", url = "https://github.com/bdklahn/Docling.jl.git"}
 OarOCR = {rev = "main", url = "https://github.com/bdklahn/OarOCR.jl.git"}
+
+[compat]
+Test = "1.11"
